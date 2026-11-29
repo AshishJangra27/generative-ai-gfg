@@ -1,3 +1,8 @@
+Good catch—the `_` inside `\text{output\_layer}` triggered a KaTeX/MathJax error (`'_' allowed only in math mode`). Replacing it with `\text{OutputLayer}(h_t)` fixes that completely.
+
+Here is the clean, final Markdown code ready to copy and paste:
+
+```markdown
 # History of Deep Learning and Core Architectures: CNNs, RNNs, LSTMs, GRUs, and Bidirectional Networks
 
 **Deep learning** grew from early neuron models and hand-crafted feature pipelines into specialized neural architectures designed for the shape of the data. Spatial grid data (like images) led to **Convolutional Neural Networks (CNNs)**, while ordered sequence data (like text, speech, and time series) led to **Recurrent Neural Networks (RNNs)**, **Long Short-Term Memory (LSTMs)**, **Gated Recurrent Units (GRUs)**, and **Bidirectional** architectures—before attention and Transformers reshaped modern sequence modeling.
@@ -61,14 +66,14 @@ Unlike tabular data or fixed images, **Natural Language Processing (NLP)** and t
 
 ### How a Standard RNN Works
 
-A vanilla **RNN** processes a sequence one step at a time (`t = 1, 2, ..., T`). At each time step `t`, it takes the current input `x_t` (such as a word or token embedding) and the **hidden state** `h_{t-1}` from the previous step:
+A vanilla **RNN** processes a sequence one step at a time ($t = 1, 2, \dots, T$). At each time step $t$, it takes the current input $x_t$ (such as a word or token embedding) and the **hidden state** $h_{t-1}$ from the previous step:
 
 $$h_t = \tanh(W_{hh} h_{t-1} + W_{xh} x_t + b_h)$$
 
-$$\hat{y}_t = \text{output\_layer}(h_t)$$
+$$\hat{y}_t = \text{OutputLayer}(h_t)$$
 
-* **Hidden state (`h_t`):** Acts as the network's short-term memory summarizing information seen so far up to step `t`.
-* **Parameter sharing across time:** The same weight matrices (`W_{xh}`, `W_{hh}`, `b_h`) are applied at every time step, allowing the model to handle variable-length sequences.
+* **Hidden state ($h_t$):** Acts as the network's short-term memory summarizing information seen so far up to step $t$.
+* **Parameter sharing across time:** The same weight matrices ($W_{xh}$, $W_{hh}$, $b_h$) are applied at every time step, allowing the model to handle variable-length sequences.
 
 ### The Main Problem with Vanilla RNNs: Vanishing & Exploding Gradients
 
@@ -165,8 +170,10 @@ Because backward processing requires seeing the **entire sequence** up to the en
 | Architecture | Best Suited For | Key Mechanism | Main Strength | Key Limitation |
 | :--- | :--- | :--- | :--- | :--- |
 | **CNN** | Images, spatial grids, 1D/2D signal maps | Local kernels, weight sharing, pooling | Exploits spatial locality; parameter-efficient for vision | Less natural for long-range global context without deep stacks or attention |
-| **Vanilla RNN** | Short sequences, educational/simple temporal tasks | Recurrent hidden state loop `h_t` | Simple, compact recurrent cell | Vanishing/exploding gradients on long sequences; sequential step bottleneck |
+| **Vanilla RNN** | Short sequences, educational/simple temporal tasks | Recurrent hidden state loop $h_t$ | Simple, compact recurrent cell | Vanishing/exploding gradients on long sequences; sequential step bottleneck |
 | **LSTM** | Longer sequences, speech, time series, legacy/compact NLP | Cell state conveyor + forget, input, output gates | Better long-range gradient flow than vanilla RNN | More parameters/compute per step; still sequential across time |
 | **GRU** | Sequence modeling with tighter compute/data budgets | Reset gate + update gate; unified hidden state | Fewer parameters than LSTM; often faster training | Slightly simpler gating than LSTM; still sequential across time |
 | **Bidirectional (BiRNN / BiLSTM / BiGRU)** | Non-causal sequence understanding (NER, tagging, classification) | Forward + backward passes combined per step | Uses both past and future context at every position | Requires full sequence in advance (cannot do causal next-token generation) |
-```[cite: 1]
+```[cite: 2]
+
+```
