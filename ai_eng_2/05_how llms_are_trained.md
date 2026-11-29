@@ -1,6 +1,3 @@
-Here is a detailed Markdown guide covering **attention mechanisms**, **why building chatbots was hard before GPT**, **pre-training and fine-tuning (including SFT datasets and how fine-tuning works)**, **how conversational assistants like ChatGPT are built end-to-end**, **key terminology** (context window, knowledge cutoff, internet search/tools), and **prompting approaches & model architectures**—with clean, easy-to-render math in a `markdown` code block.
-
-```markdown
 # From Attention to ChatGPT: Pre-Training, SFT, Fine-Tuning, Key Terms, Prompting, and Architectures
 
 Building a helpful, reliable chatbot is much harder than predicting the next word on a web page. This guide traces how **attention** and **Generative Pre-Training (GPT)** reshaped NLP, what happens during **pre-training**, **Supervised Fine-Tuning (SFT)**, and **alignment**, how modern chatbots combine models with **context windows, knowledge cutoffs, and live search/tools**, and how **prompting** and **model architectures** fit together.
@@ -131,5 +128,3 @@ A modern assistant like ChatGPT is not just a raw base model—it is a **multi-s
 * **Encoder-Only Transformers:** Bidirectional attention encoders (like BERT-style models) used primarily for embeddings, semantic search, classification, and token tagging rather than open-ended text generation.
 * **Encoder-Decoder Transformers:** Pairs a bidirectional encoder with a causal/cross-attending decoder; still used in specialized sequence-to-sequence tasks, though decoder-only models handle much of modern general NLP.
 * **Multimodal Models:** Extend Transformer backbones (often via vision/audio encoders or unified tokenizers) to process **text, images, audio, video, or code** together within a shared context.
-
-```
