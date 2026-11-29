@@ -1,8 +1,3 @@
-Good catch—the `_` inside `\text{output\_layer}` triggered a KaTeX/MathJax error (`'_' allowed only in math mode`). Replacing it with `\text{OutputLayer}(h_t)` fixes that completely.
-
-Here is the clean, final Markdown code ready to copy and paste:
-
-```markdown
 # History of Deep Learning and Core Architectures: CNNs, RNNs, LSTMs, GRUs, and Bidirectional Networks
 
 **Deep learning** grew from early neuron models and hand-crafted feature pipelines into specialized neural architectures designed for the shape of the data. Spatial grid data (like images) led to **Convolutional Neural Networks (CNNs)**, while ordered sequence data (like text, speech, and time series) led to **Recurrent Neural Networks (RNNs)**, **Long Short-Term Memory (LSTMs)**, **Gated Recurrent Units (GRUs)**, and **Bidirectional** architectures—before attention and Transformers reshaped modern sequence modeling.
@@ -174,6 +169,3 @@ Because backward processing requires seeing the **entire sequence** up to the en
 | **LSTM** | Longer sequences, speech, time series, legacy/compact NLP | Cell state conveyor + forget, input, output gates | Better long-range gradient flow than vanilla RNN | More parameters/compute per step; still sequential across time |
 | **GRU** | Sequence modeling with tighter compute/data budgets | Reset gate + update gate; unified hidden state | Fewer parameters than LSTM; often faster training | Slightly simpler gating than LSTM; still sequential across time |
 | **Bidirectional (BiRNN / BiLSTM / BiGRU)** | Non-causal sequence understanding (NER, tagging, classification) | Forward + backward passes combined per step | Uses both past and future context at every position | Requires full sequence in advance (cannot do causal next-token generation) |
-```[cite: 2]
-
-```
