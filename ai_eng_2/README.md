@@ -1,3 +1,5 @@
+https://excalidraw.com/#json=a2Yq7Hjl_3lZdSY9Zr4U3,e3pXJhhDOCL4WA1HJ6NyWQ
+
 ## 🚀 Hands-on Practical Notebooks
 
 | # | Practical Notebook | Google Colab |
